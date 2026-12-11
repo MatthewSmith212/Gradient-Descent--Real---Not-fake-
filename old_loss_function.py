@@ -2,6 +2,10 @@ import numpy as np
 from numpy.polynomial import Polynomial
 import math
 
+"""
+Deprecated. This whole thing is deprecated.
+"""
+
 def individualLoss(polyn : Polynomial, point: np.ndarray, domain: np.ndarray):
     """
     The most accurate way of calculating the error for a data point would be 

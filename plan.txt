@@ -1,0 +1,21 @@
+Problem:
+g_i scales with the exponent of x_i so
+higher order terms change too fast, 
+shoot off into space.
+
+Gotta implement "RMSprop" 
+where, for each parameter, 
+I keep a running average of its squared gradient (why squared?).
+
+so β is a momentum factor, generally kept very high
+v_i ← β · v_i + (1 − β) · g_i² 
+is the average velocity (squared?) of the gradient
+
+And then when you update a_i:
+a_i ← a_i − lr · g_i / (√v_i + ε) 
+ε is a very small constant to avoid division by 0. 
+Only affects the result when g_i is about 0, 
+so the update won't be big anyways.
+
+Can do a more complicated way but that's too mathematical,
+this is computer science, just use more compute.

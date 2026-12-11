@@ -1,5 +1,5 @@
 from data_and_function.retrieve_data import readData, displayData
-from loss_function import lossFunction
+from old_loss_function import lossFunction
 from calc_gradients import calcGradients
 import numpy as np
 

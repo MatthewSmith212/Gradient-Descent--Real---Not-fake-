@@ -1,6 +1,7 @@
 #I should learn how to actually use pytest
 from functions import FUNCTIONS
 import numpy as np
+from optimizer import Optimizer
 
 def calcGradient(individualPartials: np.ndarray, differences: np.ndarray, numPoints: int):
     """
@@ -24,7 +25,6 @@ if __name__ == "__main__":
     #2d array with [[xi],[yi]]
     points = np.array([[0, 1, 2, 4, 6], [0, 1, 2, 4, 6]])
     values = PolynomialFunction.applyFunction(polynomialCoeffs, points[0])
-    print(values)
 
     invarianceArray = PolynomialFunction.constructInvarianceArray(polynomialCoeffs)
 
@@ -40,7 +40,6 @@ if __name__ == "__main__":
     """
     #f(xi)-yi
     differences = values-points[1]
-    print(differences)
 
     #Make a parallel array to coeffs where each coeffecient gets replaced with an array 
     #to represent the partial derivative of the loss with respect to each point
@@ -63,5 +62,11 @@ if __name__ == "__main__":
             )
 
     print(parameterGradients)
+
+    optimizer = Optimizer(PolynomialFunction, points, 3, 0, 0)
+    optimizer.funcCoeffs = polynomialCoeffs
+    print(optimizer.calcGradients())
+
+    print(polynomialCoeffs ** 2 - parameterGradients)
 
 
